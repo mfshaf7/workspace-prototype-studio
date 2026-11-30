@@ -1,0 +1,59 @@
+{
+  "application_ref": {
+    "digest": "sha256:b6f823716ca09f4b17facf8ec89addca548e2bb2b9a0648bac7b2b794d35dcc6",
+    "id": "proposal-prototype-application:proposal-1424:1424"
+  },
+  "artifact_type": "proposal-routed-prototype-capture",
+  "captured_at": "2026-11-30T11:13:22.344Z",
+  "entry_packet": {
+    "artifact_type": "prototype-entry-packet",
+    "captured_at": "2026-11-30T11:13:22.344Z",
+    "constraints": [
+      {
+        "code": "proposal-route",
+        "detail": "target=prototype"
+      },
+      {
+        "code": "source-custody",
+        "detail": "classification=existing-repo;repository_mode=existing;repository_gate_state=resolved"
+      }
+    ],
+    "entry_id": "prototype-entry:proposal-routed:proposal-1424",
+    "ingress_class": "proposal-routed",
+    "packet_digest": "sha256:46fce16b889e108f1db2494934ed71c47b68a8fcd2d76a78317be8a13d1e54b9",
+    "requested_by": "operator-orchestration-service",
+    "schema_version": 1,
+    "source": {
+      "authority": "workspace-proposals",
+      "digest": "sha256:ad04031f5022bb7851ac9acf84e2805dc5783e48e570fe8e9c2b4a402d1aa851",
+      "ref": "openproject://work_packages/1424",
+      "revision": "version-3"
+    },
+    "suggestions": {
+      "name": "Proposal 1424 Prototype",
+      "objective": null,
+      "support_profile": null
+    }
+  },
+  "landing_state": "captured",
+  "lifecycle": "exploring",
+  "next_action": "prototype-landing",
+  "proposal": {
+    "handoff_packet_digest": "sha256:ad04031f5022bb7851ac9acf84e2805dc5783e48e570fe8e9c2b4a402d1aa851",
+    "handoff_packet_ref": "proposal-handoff:idea-1424:version-2",
+    "proposal_id": "idea-1424",
+    "record_ref": "openproject://work_packages/1424",
+    "record_version": "version-3",
+    "route": {
+      "source_custody": {
+        "classification": "existing-repo",
+        "repository_gate_state": "resolved",
+        "repository_mode": "existing"
+      },
+      "target": "prototype"
+    }
+  },
+  "prototype_id": "prototype:proposal-1424",
+  "record_ref": "record://prototype-captures/proposal-1424",
+  "schema_version": 2
+}
