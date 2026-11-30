@@ -1,0 +1,29 @@
+{
+  "apply_digest": "sha256:f2f33ab716b93c906b1eb01d33f1afe9d0eca830ca52dc63a353a949cb4c47da",
+  "apply_id": "prototype-landing-apply:proposal-1424:17960376814101",
+  "artifact_type": "prototype-landing-apply",
+  "correlation_id": "correlation:proposal-1424:17960376814101",
+  "expected_state": {
+    "record_present": false,
+    "registry_digest": "sha256:3297f6c25f253e2672466704bb409e2d8476df7c131183661dc17613821272b7",
+    "source_revision": "51964b4ad496b0967b5583858ff38523572c77c9"
+  },
+  "idempotency_key": "landing:proposal-1424:17960376814101",
+  "operator_approval_ref": "console://prototype-landing/approvals/prototype-landing-request%3Aproposal-1424%3A17960376814101",
+  "plan_ref": {
+    "digest": "sha256:d3b249b38e42e418b421d66535e36b6c5f695ab2f76883efd88d918ffa06170d",
+    "id": "prototype-landing-plan:proposal-1424:17960376814101"
+  },
+  "prototype_id": "prototype:proposal-1424",
+  "readiness_ref": {
+    "digest": "sha256:e1f254616e39eb7e3a1b621ba746884a7ef2cf7e028e7b8c094d78259622290e",
+    "id": "prototype-landing-readiness:proposal-1424:17960376814101"
+  },
+  "request_ref": {
+    "digest": "sha256:2a9b9d252b688946532c6f4273fbe740befd612af6bec2e16681c36fc64c1743",
+    "id": "prototype-landing-request:proposal-1424:17960376814101"
+  },
+  "requested_at": "2026-11-30T11:21:24.434Z",
+  "schema_version": 1,
+  "source_branch": "prototype-landing/fe25bc4e0768d980d99d2405120a92b3852fbb872b289815cb23cc759c415b4f"
+}
