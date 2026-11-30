@@ -176,3 +176,27 @@ prototypes:
     design_profile: docs/prototypes/source-editor-1323/design-profile.md
     change_log: docs/prototypes/source-editor-1323/change-log.md
     decision_log: docs/prototypes/source-editor-1323/decision-log.md
+- id: proposal-1424
+  name: LittleList runtime acceptance copy
+  objective: Run a temporary, isolated copy of the reviewed public LittleList code
+    in local Dev Integration. Verify the exact saved revision, preview, Stop and recovery
+    using empty test data. Retire the copy after the release check.
+  lifecycle: exploring
+  project_phase: incubating
+  owner: Workspace Prototype Studio
+  linked_records:
+  - role: landing-record
+    ref: record://prototype-landings/proposal-1424
+    system: prototype-studio
+    level: record
+    label: Prototype Landing source record
+  visibility_tier: private-internal
+  data_mode: synthetic
+  mutation_boundary: prototype-local
+  landing_record_ref: record://prototype-landings/proposal-1424
+  paths:
+    brief: docs/prototypes/proposal-1424/brief.md
+    backlog: docs/prototypes/proposal-1424/backlog.md
+    design_profile: docs/prototypes/proposal-1424/design-profile.md
+    change_log: docs/prototypes/proposal-1424/change-log.md
+    decision_log: docs/prototypes/proposal-1424/decision-log.md
