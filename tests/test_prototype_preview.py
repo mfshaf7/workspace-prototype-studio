@@ -134,6 +134,15 @@ class PrototypePreviewRuntimeTests(unittest.TestCase):
         finally:
             self.temporary.cleanup()
 
+    def test_status_distinguishes_missing_entry_page_from_runtime_state(self) -> None:
+        self.runtime.source_root = self.state_root / "empty-source"
+        self.runtime.source_root.mkdir()
+        projection = self.runtime.projection()
+        self.assertTrue(projection["entry_page_missing"])
+        self.assertEqual(projection["runtime_state"], "stopped")
+        (self.runtime.source_root / "index.html").write_text("Reviewed entry page", encoding="utf-8")
+        self.assertNotIn("entry_page_missing", self.runtime.projection())
+
     def test_lifecycle_is_receipt_bound_replay_safe_and_read_only_provable(self) -> None:
         stopped = expected_state(self.runtime)
         start = self.runtime.command("start", "test-start-001", stopped)
