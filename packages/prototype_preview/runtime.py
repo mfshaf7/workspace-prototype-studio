@@ -372,8 +372,14 @@ class PreviewRuntime:
         }
         if "embedding" in self.profile:
             projection["embedding"] = {"allowed_origins": self.embedding_origins}
+        if not self._has_entry_page():
+            projection["entry_page_missing"] = True
         _validate(_validator(self.repo_root, PROJECTION_SCHEMA), projection, "preview projection")
         return projection
+
+    def _has_entry_page(self) -> bool:
+        entry = self.source_root / "index.html"
+        return entry.is_file() and not entry.is_symlink()
 
     @staticmethod
     def _check_request_id(request_id: str) -> None:

@@ -33,6 +33,11 @@ Runtime commands still require the separate complete profile schema and its
 existing activation and boundary checks. A valid Landing draft is not a
 runnable profile, Preview proof, or product implementation.
 
+The static preview's browser home needs a reviewed `index.html` in its source
+root. Status reports `entry_page_missing` until the page exists. Use Source
+Authoring to add and review it, then read the current Preview status. The
+owner command still supports serving individual reviewed files for inspection.
+
 The [owner preparation procedure](prototype-authoring.md) renders a complete
 profile change plan without writing or activating it. Registry and runtime
 enforce the same exact Prototype/source/boundary binding. The schema admits
