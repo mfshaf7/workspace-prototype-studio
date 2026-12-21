@@ -24,7 +24,7 @@ This source change does not approve those lifecycle transitions or public hostin
 
 ## Checks
 
-`node --test prototypes/proposal-1305/tests/tasks.test.mjs` from the Studio root
+`node --test prototypes/proposal-1424/tests/tasks.test.mjs` from the Studio root
 checks actual task transitions and persistence encoding. Real-browser checks
 must separately exercise add/complete/delete/reload, keyboard, mobile layout,
 literal HTML-looking text and storage failures. Studio `make validate` covers
