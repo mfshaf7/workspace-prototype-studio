@@ -1,5 +1,4 @@
 from __future__ import annotations
-import copy
 import json
 import shutil
 import socket
@@ -27,13 +26,26 @@ class PreviewEmbeddingTests(unittest.TestCase):
     def test_origin_admission_rejects_scope_expansion_and_header_injection(self):
         profile = yaml.safe_load((ROOT / 'records/prototype-preview-profiles/client-review-portal.yaml').read_text())
         validator = _validator(ROOT, PROFILE_SCHEMA)
-        for origin in ['https://example.com', 'http://localhost:*', 'http://localhost:4317/path', 'http://user@localhost:4317', 'http://localhost:4317?x=y', 'http://localhost:80', 'http://localhost:99999', 'http://localhost:4317\n', 'http://localhost:4317\r\nX-Test: yes', 'http://localhost.evil:4317']:
-            with self.subTest(origin=origin), self.assertRaises(PreviewError):
-                candidate = copy.deepcopy(profile); candidate['embedding'] = {'allowed_origins': [origin]}
-                _validate(validator, candidate, 'profile'); _embedding_origins(candidate)
+        _validate(validator, profile, 'profile')
+        for origin in [
+            'https://example.com', 'http://localhost:*', 'http://localhost:4317/path',
+            'http://user@localhost:4317', 'http://localhost:4317?x=y', 'http://localhost:80',
+            'http://localhost:4317\r\nX-Test: yes', 'http://localhost.evil:4317',
+        ]:
+            with self.subTest(origin=origin):
+                candidate = {**profile, 'embedding': {'allowed_origins': [origin]}}
+                with self.assertRaisesRegex(PreviewError, r'embedding\.allowed_origins'):
+                    _validate(validator, candidate, 'profile')
+        for origin in ['http://localhost:99999', 'http://localhost:4317\n']:
+            with self.subTest(origin=origin):
+                candidate = {**profile, 'embedding': {'allowed_origins': [origin]}}
+                with self.assertRaises(PreviewError) as denied:
+                    _embedding_origins(candidate)
+                self.assertEqual(denied.exception.code, 'embedding_origin_denied')
         for origins in [['http://localhost:4317'] * 2, [f'http://localhost:{4317+i}' for i in range(9)]]:
-            with self.assertRaises(PreviewError):
+            with self.assertRaisesRegex(PreviewError, r'embedding\.allowed_origins'):
                 _validate(validator, {**profile, 'embedding': {'allowed_origins': origins}}, 'profile')
+
 
     def test_native_http_uses_exact_profile_origins_and_reports_source_binding(self):
         with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as state:
